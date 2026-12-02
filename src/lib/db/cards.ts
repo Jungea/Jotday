@@ -105,7 +105,7 @@ function aggregateMonthMeta(rows: { date: string; image_url: string | null; emoj
 export async function getMonthMeta(db: DB, userId: string, month: string): Promise<DayMeta[]> {
   const start = `${month}-01`;
   const [year, mon] = month.split("-").map(Number);
-  const end = `${year}-${String(mon === 12 ? 1 : mon + 1).padStart(2, "0")}-01`;
+  const end = `${mon === 12 ? year + 1 : year}-${String(mon === 12 ? 1 : mon + 1).padStart(2, "0")}-01`;
   const { data, error } = await db
     .from("cards")
     .select("date, image_url, emojis, is_representative")
@@ -120,7 +120,7 @@ export async function getMonthMeta(db: DB, userId: string, month: string): Promi
 export async function getMonthMetaByTag(db: DB, userId: string, month: string, tag: string): Promise<DayMeta[]> {
   const start = `${month}-01`;
   const [year, mon] = month.split("-").map(Number);
-  const end = `${year}-${String(mon === 12 ? 1 : mon + 1).padStart(2, "0")}-01`;
+  const end = `${mon === 12 ? year + 1 : year}-${String(mon === 12 ? 1 : mon + 1).padStart(2, "0")}-01`;
   const { data, error } = await db
     .from("cards")
     .select("date, image_url, emojis, is_representative")
