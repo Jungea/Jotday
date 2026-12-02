@@ -31,6 +31,7 @@ function HomeContent() {
     if (month) setCurrentMonth(month);
   }, [searchParams]);
   /* eslint-enable react-hooks/set-state-in-effect */
+  const [openDate, setOpenDate] = useState<{ date: string; nonce: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [initialLoaded, setInitialLoaded] = useState(false);
   const calendarTags = useCalendarTagsStore((s) => s.calendarTags);
@@ -167,6 +168,7 @@ function HomeContent() {
             selectedTag={selectedTag}
             onTagSelect={setSelectedTag}
             tagDayMetas={tagDayMetas}
+            openDate={openDate}
           />
             {loading && (
               <div className="absolute inset-0 flex items-center justify-center">
@@ -214,7 +216,19 @@ function HomeContent() {
       )}
 
       {showShareModal && (
-        <ShareTargetModal onClose={() => { setShowShareModal(false); fetchMetas(currentMonth); }} />
+        <ShareTargetModal
+          onClose={() => { setShowShareModal(false); fetchMetas(currentMonth); }}
+          onSaved={(date) => {
+            if (window.innerWidth < 640) {
+              const month = date.slice(0, 7);
+              setCurrentMonth(month);
+              fetchMetas(month);
+              setOpenDate({ date, nonce: Date.now() });
+            } else {
+              router.push(`/${date}`);
+            }
+          }}
+        />
       )}
 
       {showForm && (

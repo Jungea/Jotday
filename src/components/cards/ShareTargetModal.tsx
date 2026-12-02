@@ -22,9 +22,10 @@ function extractTags(text: string): string[] {
 
 interface ShareTargetModalProps {
   onClose: () => void;
+  onSaved?: (date: string) => void;
 }
 
-export function ShareTargetModal({ onClose }: ShareTargetModalProps) {
+export function ShareTargetModal({ onClose, onSaved }: ShareTargetModalProps) {
   const isDark = useThemeStore((s) => s.theme === "dark");
   const addToast = useToastStore((s) => s.addToast);
   const { begin: beginLoading, end: endLoading } = useGlobalLoadingStore();
@@ -121,7 +122,8 @@ export function ShareTargetModal({ onClose }: ShareTargetModalProps) {
         const cacheKeys = await cache.keys();
         await Promise.all(cacheKeys.map((k) => cache.delete(k)));
         addToast("사진이 저장됐어요");
-        router.push(`/${date}`);
+        if (onSaved) onSaved(date);
+        else router.push(`/${date}`);
       } catch {
         addToast("저장에 실패했어요");
       } finally {

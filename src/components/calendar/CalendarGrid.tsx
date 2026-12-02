@@ -38,9 +38,10 @@ interface CalendarGridProps {
   selectedTag?: string | null;
   onTagSelect?: (tag: string | null) => void;
   tagDayMetas?: DayMeta[];
+  openDate?: { date: string; nonce: number } | null;
 }
 
-export function CalendarGrid({ dayMetas, onMonthChange, initialMonth, onDataChange, availableTags, selectedTag, onTagSelect, tagDayMetas }: CalendarGridProps) {
+export function CalendarGrid({ dayMetas, onMonthChange, initialMonth, onDataChange, availableTags, selectedTag, onTagSelect, tagDayMetas, openDate }: CalendarGridProps) {
   const [current, setCurrent] = useState(() =>
     initialMonth ? parse(initialMonth, "yyyy-MM", new Date()) : new Date()
   );
@@ -52,6 +53,10 @@ export function CalendarGrid({ dayMetas, onMonthChange, initialMonth, onDataChan
   const jumpStartY = useRef(0);
 
   /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (openDate) setSelectedDay(openDate.date);
+  }, [openDate]);
+
   useEffect(() => {
     if (initialMonth) setCurrent(parse(initialMonth, "yyyy-MM", new Date()));
   }, [initialMonth]);
